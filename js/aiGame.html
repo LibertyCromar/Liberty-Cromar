@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Why Hire Me?</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: system-ui, sans-serif;
+    background: #f4f4f0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 2rem 1rem;
+    color: #1a1a18;
+  }
+  h1 {
+    font-size: 1.6rem;
+    font-weight: 500;
+    margin-bottom: 0.25rem;
+    text-align: center;
+  }
+  .subtitle {
+    font-size: 0.95rem;
+    color: #666;
+    margin-bottom: 1.5rem;
+    text-align: center;
+  }
+  .score-bar-wrap {
+    width: 100%;
+    max-width: 600px;
+    background: #fff;
+    border: 0.5px solid #ddd;
+    border-radius: 12px;
+    padding: 1rem 1.25rem;
+    margin-bottom: 1.5rem;
+  }
+  .score-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 0.5rem;
+  }
+  .score-label span:first-child {
+    font-size: 0.85rem;
+    color: #666;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .score-number {
+    font-size: 2rem;
+    font-weight: 500;
+    color: #185FA5;
+    transition: all 0.5s ease;
+  }
+  .bar-track {
+    background: #e8e8e4;
+    border-radius: 6px;
+    height: 10px;
+    overflow: visible;
+    position: relative;
+  }
+  .bar-fill {
+    background: linear-gradient(90deg, #185FA5, #1D9E75);
+    height: 10px;
+    border-radius: 6px;
+    width: 0%;
+    transition: width 0.6s ease;
+    max-width: 100%;
+  }
+  .overflow-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 0.5rem;
+    min-height: 24px;
+  }
+  .badge {
+    background: #E6F1FB;
+    color: #0C447C;
+    font-size: 0.75rem;
+    padding: 3px 10px;
+    border-radius: 20px;
+    border: 0.5px solid #B5D4F4;
+  }
+  .questions-grid {
+    width: 100%;
+    max-width: 600px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 1.5rem;
+  }
+  .q-btn {
+    background: #fff;
+    border: 0.5px solid #ccc;
+    border-radius: 10px;
+    padding: 0.65rem 0.85rem;
+    font-size: 0.88rem;
+    color: #1a1a18;
+    cursor: pointer;
+    text-align: left;
+    transition: background 0.15s, border-color 0.15s;
+    line-height: 1.4;
+  }
+  .q-btn:hover { background: #f0f4fb; border-color: #185FA5; }
+  .q-btn:disabled { opacity: 0.45; cursor: default; }
+  .q-btn.asked { background: #E1F5EE; border-color: #5DCAA5; color: #085041; }
+  .response-box {
+    width: 100%;
+    max-width: 600px;
+    background: #fff;
+    border: 0.5px solid #ddd;
+    border-radius: 12px;
+    padding: 1.25rem;
+    min-height: 100px;
+    font-size: 0.95rem;
+    line-height: 1.7;
+    color: #1a1a18;
+    transition: opacity 0.3s;
+  }
+  .response-box.loading { opacity: 0.5; font-style: italic; color: #888; }
+  .response-box.empty { color: #aaa; font-style: italic; }
+  .tag-row {
+    margin-top: 0.75rem;
+    font-size: 0.8rem;
+    color: #888;
+  }
+  .btn-row {
+    display: flex;
+    gap: 0.75rem;
+    margin-top: 1.25rem;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .reset-btn {
+    background: transparent;
+    border: 0.5px solid #ccc;
+    border-radius: 8px;
+    padding: 0.5rem 1.25rem;
+    font-size: 0.88rem;
+    cursor: pointer;
+    color: #555;
+    transition: background 0.15s;
+  }
+  .reset-btn:hover { background: #f0f0ec; }
+  .home-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    background: transparent;
+    border: 0.5px solid #185FA5;
+    border-radius: 8px;
+    padding: 0.5rem 1.25rem;
+    font-size: 0.88rem;
+    cursor: pointer;
+    color: #185FA5;
+    text-decoration: none;
+    transition: background 0.15s, color 0.15s;
+  }
+  .home-btn:hover { background: #E6F1FB; }
+  .home-btn svg { flex-shrink: 0; }
+  @media (max-width: 480px) {
+    .questions-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+ 
+<h1>Why should you hire me?</h1>
+<p class="subtitle">Ask me anything about my qualifications.</p>
+ 
+<div class="score-bar-wrap">
+  <div class="score-label">
+    <span>Qualification score</span>
+    <span class="score-number" id="scoreNum">0%</span>
+  </div>
+  <div class="bar-track">
+    <div class="bar-fill" id="barFill"></div>
+  </div>
+  <div class="overflow-badges" id="overflowBadges"></div>
+</div>
+ 
+<div class="questions-grid" id="questionsGrid"></div>
+ 
+<div class="response-box empty" id="responseBox">
+  Select a question above to learn why I'm the right hire.
+</div>
+<div class="tag-row" id="tagRow"></div>
+ 
+<div class="btn-row">
+  <a href="../index.html" class="home-btn" id="homeBtn">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9.5z"/>
+      <path d="M9 21V12h6v9"/>
+    </svg>
+    Return to Home
+  </a>
+  <button class="reset-btn" onclick="resetAll()">Reset</button>
+</div>
+ 
+<script>
+const QUESTIONS = [
+  {
+    label: "Leadership experience?",
+    points: 18,
+    tags: ["Leadership", "Team coordination"],
+    answer: "I've led across multiple contexts. As In-field Mentor for The Church of Jesus Christ of Latter-day Saints, I coached 250+ volunteer representatives across 6 time zones and trained 4 new mentors from the ground up. As Spirit Squad Captain at American Heritage School, I built and headed a student team from scratch to run athletics fundraising. And as Family Home Evening Co-Chair, I co-manage group leaders and have measurably improved attendance and event consistency. Leadership isn't a line item on my resume — it's a pattern across everything I've done."
+  },
+  {
+    label: "Technical & app skills?",
+    points: 16,
+    tags: ["App development", "Excel", "SQL", "Base44"],
+    answer: "I built a fully functioning app using Base44, taking it from concept to completion — including scoping, development, and testing. On the data side, I'm proficient in Excel and SQL, which means I can handle reporting, analysis, and data workflows without needing hand-holding. I also have experience with Microsoft Office Suite broadly, and I'm comfortable with audio, visual, and lighting equipment for event production contexts."
+  },
+  {
+    label: "Communication skills?",
+    points: 14,
+    tags: ["Stakeholder comms", "Bilingual", "Mentoring"],
+    answer: "Communication is probably my sharpest skill. As Sponsor Liaison, I was the sole link between a business sponsor and a 5-person team — translating requirements, managing expectations, and reporting progress in both directions. As a mentor, I ran one-on-one and group coaching calls with representatives across 6 time zones. I also speak advanced-level Spanish, which means I can work effectively with Spanish-speaking clients, partners, or teammates without a gap."
+  },
+  {
+    label: "Project management?",
+    points: 15,
+    tags: ["Deadlines", "Coordination", "Multi-track"],
+    answer: "In my internship at Connect IRL, I coordinated a 5-person team across market research, app development, and advertisement creation simultaneously — all while maintaining the sponsor relationship. I kept deliverables on track using Microsoft Teams and Office Suite. As Family Home Evening Co-Chair, I manage ongoing event planning across multiple organizations. I understand how to break big deliverables into coordinated efforts and keep things moving without micromanaging."
+  },
+  {
+    label: "Working under pressure?",
+    points: 13,
+    tags: ["High-stakes", "Problem solving", "Healthcare"],
+    answer: "At Biomat USA, I operated plasmapheresis machinery while monitoring 15–35 active plasma donors simultaneously — in an FDA-regulated, life-safety environment. I was also the designated on-floor problem solver for high-risk situations like adverse donor reactions and equipment malfunctions. If I can stay composed managing medical crises, I can handle a tight deadline or a difficult client. That role also trained me on exactly what it means to follow critical processes without cutting corners."
+  },
+  {
+    label: "Marketing & outreach?",
+    points: 12,
+    tags: ["Social media", "Advertising", "Direct marketing"],
+    answer: "At Connect IRL, I produced social media advertisements across multiple platforms as part of an end-to-end app launch strategy. As a Volunteer Representative, I used social media, direct marketing, and personal outreach to promote an organization to the public. I know how to craft messaging for different audiences and channels — and I understand the difference between making something that looks good and making something that actually works."
+  },
+  {
+    label: "Training & mentoring others?",
+    points: 14,
+    tags: ["Training", "Mentor development", "Knowledge transfer"],
+    answer: "Training others is something I've done formally in multiple roles. At Biomat USA, I was promoted to Phlebotomist Trainer and certified new hires on venipuncture, equipment, and safety procedures. As an In-field Mentor, I trained 4 new mentors — not just representatives, but the people who would themselves go on to lead others. Good training requires patience, structure, and the ability to explain things multiple ways. I've had plenty of practice doing exactly that."
+  },
+  {
+    label: "Competitive achievements?",
+    points: 10,
+    tags: ["BYU Case Competition", "Recognition", "Performance"],
+    answer: "I reached the quarterfinals of the BYU Marriott Case Competition in 2025 — a highly competitive event that tests business analysis, strategy, and presentation skills under pressure. I've also been formally recognized in my mentoring role for Professionalism, Vision & Alignment, Instructional Excellence, Learner-Focused Development, and Resource Proficiency. These aren't participation awards — they reflect how I show up to work and how others experience working with me."
+  }
+];
+ 
+let score = 0;
+let askedSet = new Set();
+let bonusBadges = [];
+ 
+function buildGrid() {
+  const grid = document.getElementById('questionsGrid');
+  grid.innerHTML = '';
+  QUESTIONS.forEach((q, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'q-btn' + (askedSet.has(i) ? ' asked' : '');
+    btn.textContent = q.label;
+    btn.disabled = askedSet.has(i);
+    btn.onclick = () => ask(i);
+    grid.appendChild(btn);
+  });
+}
+ 
+function ask(i) {
+  const q = QUESTIONS[i];
+  askedSet.add(i);
+  score += q.points;
+ 
+  const box = document.getElementById('responseBox');
+  box.className = 'response-box loading';
+  box.textContent = 'Loading response...';
+  document.getElementById('tagRow').textContent = '';
+ 
+  setTimeout(() => {
+    box.className = 'response-box';
+    box.textContent = q.answer;
+    document.getElementById('tagRow').textContent = 'Related: ' + q.tags.join(' · ');
+    updateScore();
+    buildGrid();
+  }, 480);
+}
+ 
+function updateScore() {
+  const maxBase = QUESTIONS.reduce((s, q) => s + q.points, 0);
+  const pct = Math.round((score / maxBase) * 100);
+  const display = pct > 100 ? pct : pct;
+ 
+  document.getElementById('scoreNum').textContent = display + '%';
+ 
+  const fill = document.getElementById('barFill');
+  fill.style.width = Math.min(pct, 100) + '%';
+ 
+  const badges = document.getElementById('overflowBadges');
+  badges.innerHTML = '';
+  if (pct > 100) {
+    const extra = pct - 100;
+    const badge = document.createElement('span');
+    badge.className = 'badge';
+    badge.textContent = '+' + extra + '% above requirements';
+    badges.appendChild(badge);
+  }
+  if (askedSet.size >= 4) {
+    const b2 = document.createElement('span');
+    b2.className = 'badge';
+    b2.textContent = 'Multi-domain candidate';
+    badges.appendChild(b2);
+  }
+  if (askedSet.size === QUESTIONS.length) {
+    const b3 = document.createElement('span');
+    b3.className = 'badge';
+    b3.textContent = 'Fully qualified';
+    badges.appendChild(b3);
+  }
+}
+ 
+function resetAll() {
+  score = 0;
+  askedSet = new Set();
+  document.getElementById('scoreNum').textContent = '0%';
+  document.getElementById('barFill').style.width = '0%';
+  document.getElementById('overflowBadges').innerHTML = '';
+  const box = document.getElementById('responseBox');
+  box.className = 'response-box empty';
+  box.textContent = 'Select a question above to learn why I\'m the right hire.';
+  document.getElementById('tagRow').textContent = '';
+  buildGrid();
+}
+ 
+buildGrid();
+</script>
+</body>
+</html>
